@@ -1,0 +1,21 @@
+LEAN_VERSION: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+EXIT_CODE_1: 0
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0
+0
+--- SALIDA Teorema1465SumaCuadradosND.lean ---
+'CuadradosMagicos3x3.Nivel3.Seccion8_128.descomposicion_suma_cuadrados_nD_y_congruencia_mod_z2_rama_pos_c2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- SALIDA Teorema1465SumaCuadradosNDVerificado.lean ---
+'MILO.Teorema1465Verificado.motor1_factorizacion_exacta_cociente_8Dz2_1465' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1465Verificado.motor2_refinamiento_8z2_sin_coprimalidad_1465' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1465Verificado.motor3_obstruccion_no_residuo_cuadratico_nD_1465' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema1465Verificado.motor4_testigo_aritmetico_y_necesidad_hipotesis_1465' depends on axioms: [propext]
+'MILO.Teorema1465Verificado.teorema_maestro_1465' depends on axioms: [propext, Classical.choice, Quot.sound]

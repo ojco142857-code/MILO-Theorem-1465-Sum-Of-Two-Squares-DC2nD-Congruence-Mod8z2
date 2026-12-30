@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcommand{\tablacaption}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostración completa del Teorema \#1465 de MILO}\\[4pt]
+{\large Descomposición de $D C^2 n_D$ en suma de dos cuadrados y congruencia módulo $8 z^2$ (\path{Seccion8_128})}\\[8pt]
+{\normalsize Guillermo Antonio Rojas Avilés}\\
+{\small MILO, Honda, Tolima, Colombia — \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 29 de diciembre de 2026}
+\end{center}
+
+\section{Introducción y alcance del resultado}
+
+En el problema del cuadrado mágico $3 \times 3$ de nueve cuadrados perfectos estrictamente positivos ($+z^2 > 0$, $z \in \mathbb{Z}_{>0}$, nueve entradas distintas y primitivas con las ocho sumas mágicas iguales a $3E$), los niveles $N_1$ ($\omega(E) = 1$) y $N_2$ ($\omega(E) = 2$) están cerrados en MILO. En el nivel $N_3$ ($\omega(E) = 3$), la Sección~8.128 establece obstrucciones algebraicas universales válidas en todos los sectores mixtos $G_{\mathrm{eff}}^2 \ge P$ de la rama positiva de $c = 2$, sin imponer ninguna cota finita sobre $G_{\mathrm{eff}}$, $N_*$ ni los factores primos.
+
+\medskip
+\noindent\textbf{Enunciado completo del Teorema~\#1465 y sus cuatro motores.}
+
+Sean $n_D, D, G', C, F, \tilde{u}, z, a_D, \gamma \in \mathbb{Z}$ tales que $G' \neq 0$, $\gamma^2 = 1$, $\tilde{u}^2 + F^2 z^2 = D G'$ y
+\[
+G' C^2 n_D = \bigl(D (G')^2 - 8 F^2 G' z^2 - 4 F a_D z^2\bigr)^2 + \bigl(4\gamma \tilde{u} z (F G' + a_D)\bigr)^2.
+\]
+Entonces:
+\begin{enumerate}
+\item \textbf{Teorema~\#1465 (\path{descomposicion_suma_cuadrados_nD_y_congruencia_mod_z2_rama_pos_c2}):}
+\begin{align*}
+D C^2 n_D &= \bigl(\tilde{u}(\tilde{u}^2 - 3 F^2 z^2)\bigr)^2 + \Bigl(z\bigl(4 D a_D + F(3 \tilde{u}^2 + 7 F^2 z^2)\bigr)\Bigr)^2, \\
+z^2 &\mid \bigl(D C^2 n_D - D^3 (G')^3\bigr), \\
+\mathrm{CoprimoZ}\;z\;D &\Longrightarrow z^2 \mid \bigl(C^2 n_D - D^2 (G')^3\bigr),
+\end{align*}
+y para todo primo $q_z \mid z$ con $q_z \nmid D$, $q_z \nmid G'$ y $q_z \nmid C$, se verifica $q_z \nmid n_D$ y $(\exists t,\, q_z \mid t^2 - n_D) \Rightarrow (\exists x,\, q_z \mid x^2 - G')$.
+\item \textbf{Motor~1 (\path{motor1_factorizacion_exacta_cociente_8Dz2_1465}):} factorización exacta
+\[
+D C^2 n_D - D^3 (G')^3 = 8 D z^2 (2 a_D + 3 F G')(D a_D + 2 F^3 z^2).
+\]
+\item \textbf{Motor~2 (\path{motor2_refinamiento_8z2_sin_coprimalidad_1465}):} refinamiento universal $8 D z^2 \mid (D C^2 n_D - D^3 (G')^3)$ y, para todo $D \neq 0$ (sin asumir $\gcd(z, D) = 1$), $8 z^2 \mid (C^2 n_D - D^2 (G')^3)$.
+\item \textbf{Motor~3 (\path{motor3_obstruccion_no_residuo_cuadratico_nD_1465}):} obstrucción directa para cuadrados perfectos: si $\neg(\exists x,\, q_z \mid x^2 - G')$, entonces $\forall s \in \mathbb{Z},\; n_D \neq s^2$.
+\item \textbf{Motor~4 (\path{motor4_testigo_aritmetico_y_necesidad_hipotesis_1465}):} testigo entero exacto $(\tilde{u}, F, z, D, G', C, a_D, \gamma, n_D) = (4, 1, 3, 1, 25, 1, 1, 1, 120\,961)$ y testigo de necesidad de $q_z \nmid D$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Delimitación honesta del alcance.}
+El Teorema~\#1465 y sus cuatro motores certifican incondicionalmente la descomposición en suma de dos cuadrados, la congruencia reforzada módulo $8 z^2$ y la ley cuadrática en toda la rama positiva de $c = 2$ sin cotas finitas. No cierran por sí solos las configuraciones donde todos los primos $q_z \mid z$ cumplen $(G'/q_z) = +1$, ni el cierre global de $N_3$, ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\section{Paso 1: Identidad de Brahmagupta--Fibonacci y descomposición $D C^2 n_D = U_0^2 + W_+^2$}
+
+Sustituyendo $D G' = \tilde{u}^2 + F^2 z^2$ en el primer sumando de la hipótesis \path{hsum}, obtenemos:
+\begin{align*}
+D (G')^2 - 8 F^2 G' z^2 - 4 F a_D z^2
+&= (\tilde{u}^2 + F^2 z^2) G' - 8 F^2 G' z^2 - 4 F a_D z^2 \\
+&= G'(\tilde{u}^2 - 3 F^2 z^2) - 4 F z^2 (F G' + a_D).
+\end{align*}
+Multiplicando ambos miembros de \path{hsum} por $D G' = \tilde{u}^2 + F^2 z^2$ y usando $\gamma^2 = 1$:
+\begin{align*}
+(G')^2 (D C^2 n_D) &= (\tilde{u}^2 + F^2 z^2)\Bigl[\bigl(G'(\tilde{u}^2 - 3 F^2 z^2) - 4 F z^2 (F G' + a_D)\bigr)^2 + 16 \tilde{u}^2 z^2 (F G' + a_D)^2\Bigr].
+\end{align*}
+Por expansión algebraica directa (equivalente a la norma de un producto de enteros gaussianos), el miembro derecho se factoriza exactamente como suma de dos cuadrados:
+\[
+\bigl(G'\tilde{u}(\tilde{u}^2 - 3 F^2 z^2)\bigr)^2 + \Bigl(z\bigl(4(\tilde{u}^2 + F^2 z^2)a_D + F G'(3\tilde{u}^2 + 7 F^2 z^2)\bigr)\Bigr)^2.
+\]
+Reemplazando $\tilde{u}^2 + F^2 z^2 = D G'$ en el segundo sumando, el factor $(G')^2$ sale en común:
+\[
+(G')^2 (D C^2 n_D) = (G')^2 \Bigl[\bigl(\tilde{u}(\tilde{u}^2 - 3 F^2 z^2)\bigr)^2 + \Bigl(z\bigl(4 D a_D + F(3\tilde{u}^2 + 7 F^2 z^2)\bigr)\Bigr)^2\Bigr].
+\]
+Como $G' \neq 0$, se tiene $(G')^2 \neq 0$, y por cancelación multiplicativa en el dominio íntegro $\mathbb{Z}$ (\path{mul_left_cancel₀}) queda demostrada la identidad exacta $D C^2 n_D = U_0^2 + W_+^2$.
+
+\section{Paso 2: Congruencia módulo $z^2$, factorización exacta $8 D z^2$ y cancelación (Motores 1 y 2)}
+
+Usando la identidad clásica del cubo de una norma gaussiana,
+\[
+U_0^2 + \bigl(F z (3\tilde{u}^2 - F^2 z^2)\bigr)^2 = (\tilde{u}^2 + F^2 z^2)^3 = (D G')^3 = D^3 (G')^3,
+\]
+despejamos $U_0^2 - D^3 (G')^3 = -z^2 F^2 (3\tilde{u}^2 - F^2 z^2)^2$. Restando $D^3 (G')^3$ a $D C^2 n_D = U_0^2 + W_+^2$:
+\[
+D C^2 n_D - D^3 (G')^3 = z^2 \Bigl[\bigl(4 D a_D + F(3\tilde{u}^2 + 7 F^2 z^2)\bigr)^2 - F^2(3\tilde{u}^2 - F^2 z^2)^2\Bigr].
+\]
+Esto demuestra de inmediato la parte~(2) del Teorema~\#1465: $z^2 \mid (D C^2 n_D - D^3 (G')^3)$. Si además $\mathrm{CoprimoZ}\;z\;D$ ($\exists u, v \in \mathbb{Z},\; u z + v D = 1$), entonces $\mathrm{CoprimoZ}\;z^2\;D$ (\path{coprimo_sq_left}: $u^2 z^2 + v(2 - v D) D = 1$), de modo que por el lema de Euclides (\path{dvd_of_coprimo_mul}) se obtiene $z^2 \mid (C^2 n_D - D^2 (G')^3)$, probando la parte~(3).
+
+Más aún, los \textbf{Motores~1 y~2} revelan una cancelación más profunda. Sustituyendo $\tilde{u}^2 = D G' - F^2 z^2$ en la diferencia de cuadrados entre corchetes:
+\begin{align*}
+&\bigl(4 D a_D + F(3\tilde{u}^2 + 7 F^2 z^2)\bigr)^2 - F^2(3\tilde{u}^2 - F^2 z^2)^2 \\
+&\qquad = \bigl(4 D a_D + 6 F(\tilde{u}^2 + F^2 z^2)\bigr)\bigl(4 D a_D + 8 F^3 z^2\bigr) \\
+&\qquad = 2 D (2 a_D + 3 F G') \cdot 4 (D a_D + 2 F^3 z^2) \\
+&\qquad = 8 D (2 a_D + 3 F G')(D a_D + 2 F^3 z^2).
+\end{align*}
+Multiplicando por $z^2$ obtenemos la identidad exacta del Motor~1:
+\[
+D C^2 n_D - D^3 (G')^3 = 8 D z^2 (2 a_D + 3 F G')(D a_D + 2 F^3 z^2).
+\]
+En consecuencia (Motor~2), $8 D z^2 \mid (D C^2 n_D - D^3 (G')^3)$ incondicionalmente; y para cualquier $D \neq 0$, cancelando $D$ en $\mathbb{Z}$ sin necesidad de suponer $\gcd(z, D) = 1$, se obtiene la congruencia reforzada:
+\[
+8 z^2 \mid \bigl(C^2 n_D - D^2 (G')^3\bigr).
+\]
+
+\section{Paso 3: No-divisibilidad $q_z \nmid n_D$, ley cuadrática y obstrucción para $n_D = s^2$ (Motor 3)}
+
+Sea $q_z \in \mathbb{N}$ un primo tal que $q_z \mid z$, $q_z \nmid D$, $q_z \nmid G'$ y $q_z \nmid C$. Como $q_z \mid z$ implica $q_z \mid z^2$, la parte~(2) da $q_z \mid D(C^2 n_D - D^2 (G')^3)$. Como $q_z$ es primo y $q_z \nmid D$, resulta
+\[
+q_z \mid \bigl(C^2 n_D - D^2 (G')^3\bigr).
+\]
+\begin{enumerate}
+\item \textbf{No-divisibilidad $q_z \nmid n_D$:} si $q_z \mid n_D$, entonces $q_z \mid (C^2 n_D - (C^2 n_D - D^2 (G')^3)) = D^2 (G')^3$. Al ser $q_z$ primo, se tendría $q_z \mid D$ o $q_z \mid G'$, contradiciendo las hipótesis.
+\item \textbf{Ley cuadrática:} supóngase que existe $t \in \mathbb{Z}$ con $q_z \mid (t^2 - n_D)$. Entonces
+\[
+(C t)^2 - (D G')^2 G' = C^2(t^2 - n_D) + \bigl(C^2 n_D - D^2 (G')^3\bigr) \equiv 0 \pmod{q_z}.
+\]
+Como $q_z$ es primo y $q_z \nmid D G'$, por identidad de Bézout (\path{coprimo_prime_of_not_dvd}) existen $u, v \in \mathbb{Z}$ tales que $u q_z + v (D G') = 1$. Tomando $x = v C t$, se tiene $v (D G') = 1 - u q_z$, luego
+\[
+x^2 - G' = \bigl(v^2(C t)^2 - (v D G')^2 G'\bigr) + G'\bigl((1 - u q_z)^2 - 1\bigr) \equiv 0 \pmod{q_z},
+\]
+probando que $G'$ es residuo cuadrático módulo $q_z$.
+\item \textbf{Obstrucción para $n_D = s^2$ (Motor~3):} si $\neg(\exists x \in \mathbb{Z},\; q_z \mid x^2 - G')$ y existiera $s \in \mathbb{Z}$ con $n_D = s^2$, entonces $q_z \mid (s^2 - n_D) = 0$ dispararía la ley cuadrática y produciría contradicción. Por tanto $n_D \neq s^2$ para todo $s \in \mathbb{Z}$.
+\end{enumerate}
+
+\section{Paso 4: Testigo entero exacto y necesidad de hipótesis (Motor 4)}
+
+El Motor~4 certifica que las hipótesis son no vacías mediante el testigo entero exacto $(\tilde{u}, F, z, D, G', C, a_D, \gamma, n_D) = (4, 1, 3, 1, 25, 1, 1, 1, 120\,961)$:
+\begin{align*}
+\tilde{u}^2 + F^2 z^2 &= 4^2 + 1^2 \cdot 3^2 = 25 = 1 \cdot 25 = D G', \\
+G' C^2 n_D &= 25 \cdot 120\,961 = 3\,024\,025 = (-1\,211)^2 + 1\,248^2, \\
+D C^2 n_D &= 120\,961 = (-44)^2 + 345^2 = U_0^2 + W_+^2, \\
+C^2 n_D - D^2 (G')^3 &= 120\,961 - 15\,625 = 105\,336 = 8 \cdot 3^2 \cdot 1\,463 = 72 \cdot 77 \cdot 19.
+\end{align*}
+Nótese además que $q_z = 3 \mid z$ no divide a $D = 1$, $G' = 25$ ni $C = 1$, y efectivamente $3 \nmid 120\,961$ ($120\,961 \equiv 1 \pmod 3$) y $G' = 25 = 5^2$ es residuo cuadrático módulo $3$. Por contraste, el Motor~4 certifica que sin la hipótesis $q_z \nmid D$ la conclusión $q_z \nmid n_D$ falla: para $q_z = 3, D = 3, G' = 1, C = 1, n_D = 3$, se cumple $3 \mid (3 \cdot 3 - 3^3 \cdot 1^3) = -18$ pero $3 \mid n_D$.
+
+\section{Paso 5: Consecuencias $2$-ádicas y dualidad con la rama negativa de $c = 2$}
+
+El refinamiento exacto del Motor~2 ($8 z^2 \mid C^2 n_D - D^2 (G')^3$ para todo $D \neq 0$) añade información aritmética directa en la componente $2$-ádica:
+\begin{itemize}
+\item En cualquier configuración primitiva donde $C$, $D$ y $G'$ son impares, los cuadrados impares satisfacen $C^2 \equiv D^2 \equiv (G')^2 \equiv 1 \pmod 8$. Como $8 \mid 8 z^2 \mid (C^2 n_D - D^2 (G')^3)$, se deduce de inmediato
+\[
+n_D \equiv C^2 n_D \equiv D^2 (G')^3 \equiv G' \pmod 8.
+\]
+En particular, si $n_D = s^2$ es un cuadrado impar, entonces $n_D \equiv 1 \pmod 8$, lo que obliga necesariamente a $G' \equiv 1 \pmod 8$.
+\item En el testigo del Motor~4 ($D = 1$, $G' = 25 \equiv 1 \pmod 8$, $C = 1$, $z = 3$), efectivamente $n_D = 120\,961 \equiv 1 \pmod 8$ y la diferencia $120\,961 - 15\,625 = 105\,336$ es divisible por $8 \cdot 3^2 = 72$ con cociente exacto $1\,463 = (2 \cdot 1 + 3 \cdot 1 \cdot 25)(1 \cdot 1 + 2 \cdot 1^3 \cdot 3^2) = 77 \cdot 19$.
+\end{itemize}
+
+La Tabla~1 compara la estructura del Teorema~\#1465 (rama positiva) con su contraparte dual en la rama negativa de la misma Sección~8.128, evidenciando que ambas comparten el mismo núcleo cúbico $U_0$.
+
+\begin{center}
+\tablacaption{Tabla 1: Dualidad entre la rama positiva (Teorema \#1465) y la rama negativa en la Sección 8.128.}
+{\small
+\begin{tabular}{p{3.0cm}p{5.8cm}p{5.6cm}}
+\hline
+Aspecto & Rama positiva (Teorema~\#1465) & Rama negativa (dual, 8.128) \\
+\hline
+Norma compuesta & $D C^2 n_D = U_0^2 + W_+^2$ & $C^2 N_* = U_0^2 + W_-^2$ \\
+Núcleo común $U_0$ & $\tilde{u}(\tilde{u}^2 - 3 F^2 z^2)$ & $\tilde{u}(\tilde{u}^2 - 3 F^2 z^2)$ \\
+Congruencia $\bmod z^2$ & $8 z^2 \mid (C^2 n_D - D^2 (G')^3)$ ($D \neq 0$) & $z^2 \mid (C^2 N_* - D^3 (G')^3)$ \\
+Ley cuadrática ($q_z \mid z$) & $(n_D / q_z) = +1 \Rightarrow (G' / q_z) = +1$ & $(N_* / q_z) = +1 \Rightarrow (D G' / q_z) = +1$ \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+\section{Paso 6: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete autocontenido compila en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) en Lean~4.36.0 + Mathlib sin errores ni advertencias:
+\begin{enumerate}
+\item \path{Teorema1465SumaCuadradosND.lean} (\path{EXIT_CODE_1 = 0}): extracto autocontenido de \path{descomposicion_suma_cuadrados_nD_y_congruencia_mod_z2_rama_pos_c2} desde \path{FORMAL_N3/SumaCuadradosND_ModZ2_y_ComposicionC1_8_128.lean} (L37--L243).
+\item \path{Teorema1465SumaCuadradosNDVerificado.lean} (\path{EXIT_CODE_2 = 0}): certifica los cuatro motores estructurales y \path{teorema_maestro_1465}.
+\end{enumerate}
+
+\begin{center}
+\tablacaption{Tabla 2: Correspondencia de declaraciones certificadas en Lean 4.36.0 + Mathlib.}
+{\small
+\begin{tabular}{p{5.5cm}p{5.7cm}p{3.3cm}}
+\hline
+Declaración Lean~4 & Contenido matemático & Axiomas \\
+\hline
+\path{descomposicion_suma_cuadrados_nD_y_congruencia_mod_z2_rama_pos_c2} & Teorema~\#1465: suma de cuadrados, mod $z^2$, coprimalidad y ley cuadrática. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor1_factorizacion_exacta_cociente_8Dz2_1465} & Motor~1: factorización exacta $8 D z^2 (2a_D+3FG')(Da_D+2F^3z^2)$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor2_refinamiento_8z2_sin_coprimalidad_1465} & Motor~2: $8 D z^2 \mid \Delta$ y $D \neq 0 \Rightarrow 8 z^2 \mid C^2 n_D - D^2 (G')^3$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor3_obstruccion_no_residuo_cuadratico_nD_1465} & Motor~3: $(G'/q_z) = -1 \Rightarrow \forall s,\, n_D \neq s^2$. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\path{motor4_testigo_aritmetico_y_necesidad_hipotesis_1465} & Motor~4: testigo $n_D = 120\,961$ y necesidad de $q_z \nmid D$. & \path{propext} \\
+\path{teorema_maestro_1465} & Conjunción certificada del Teorema~\#1465 y sus 4 motores. & \path{propext}, \path{Classical.choice}, \path{Quot.sound} \\
+\hline
+\end{tabular}
+}
+\end{center}
+
+Todas las declaraciones dependen exclusivamente de axiomas estándar (\path{propext} en el Motor~4 y \path{propext}, \path{Classical.choice}, \path{Quot.sound} en las demás), con \path{0 sorry}, \path{0 sorryAx} y sin \path{native_decide}. La verificación simbólica independiente en Python/SymPy confirmó la factorización exacta y el testigo entero (\path{SYMPY_ALL_OK}). Como alcance honesto, el Teorema~\#1465 provee la descomposición en suma de dos cuadrados, la congruencia módulo $8 z^2$ y la obstrucción cuadrática $(G'/q_z) = +1$ en toda la rama positiva de $c = 2$, sin cerrar por sí solo las configuraciones sin primos no-residuos en $z$, el cierre global de $N_3$ ni el problema general $9/9$ con $\omega(E) \ge 4$.
+
+\end{document}

@@ -1,0 +1,39 @@
+TEOREMA #1465 DE MILO — VERIFICACIÓN FINAL EN LEAN 4.36.0 + MATHLIB
+====================================================================
+
+Fecha (Honda, Tolima): 2026-12-29
+Autor: Guillermo Antonio Rojas Avilés (MILO — https://cuadradosmagicos3x3.com/)
+Carpeta: 147_Teorema_1465_Suma_Cuadrados_ND_ModZ2
+Identificador formal: CuadradosMagicos3x3.Nivel3.Seccion8_128.descomposicion_suma_cuadrados_nD_y_congruencia_mod_z2_rama_pos_c2
+Fuente original: FORMAL_N3/SumaCuadradosND_ModZ2_y_ComposicionC1_8_128.lean (Sección 8.128, L37–L243)
+
+1. COMPILACIÓN LEAN 4.36.0 + MATHLIB (EN SERIE: LEAN_NUM_THREADS=1, -j 1)
+-------------------------------------------------------------------------
+- Archivo 1: Teorema1465SumaCuadradosND.lean -> EXIT_CODE_1 = 0
+- Archivo 2: Teorema1465SumaCuadradosNDVerificado.lean -> EXIT_CODE_2 = 0
+- Procesos Lean activos tras finalizar: LEAN_ACTIVOS = 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+
+2. DECLARACIONES CERTIFICADAS Y AXIOMAS (#print axioms)
+-------------------------------------------------------
+- CuadradosMagicos3x3.Nivel3.Seccion8_128.descomposicion_suma_cuadrados_nD_y_congruencia_mod_z2_rama_pos_c2
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1465Verificado.motor1_factorizacion_exacta_cociente_8Dz2_1465
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1465Verificado.motor2_refinamiento_8z2_sin_coprimalidad_1465
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1465Verificado.motor3_obstruccion_no_residuo_cuadratico_nD_1465
+  Axiomas: [propext, Classical.choice, Quot.sound]
+- MILO.Teorema1465Verificado.motor4_testigo_aritmetico_y_necesidad_hipotesis_1465
+  Axiomas: [propext]
+- MILO.Teorema1465Verificado.teorema_maestro_1465
+  Axiomas: [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACIÓN INDEPENDIENTE EN PYTHON/SYMPY Y COMPILACIÓN PDF (MIKTEX)
+------------------------------------------------------------------------
+- Python/SymPy exacto (factorización 8*D*z^2*(2*aD+3*F*G')*(D*aD+2*F^3*z^2) y testigo nD=120961): SYMPY_ALL_OK
+- MiKTeX vía PRUEBAS/compilar_pdfs_teorema.py: ALL_OK=True (Artículo: 4 págs., Demostración Completa: 5 págs., undef=0, overfull=0, pagebreaks=0, floats=0, md_bold=0)
+
+4. DELIMITACIÓN HONESTA DEL ALCANCE
+-----------------------------------
+Certifica incondicionalmente la descomposición D*C^2*n_D = U_0^2 + W_+^2, la factorización exacta y congruencia reforzada 8*z^2 | (C^2*n_D - D^2*G'^3) para todo D != 0, y la obstrucción cuadrática (G'/q_z) = +1 en toda la rama positiva de c = 2 sin cotas finitas. No cierra por sí solo las configuraciones sin primos no-residuos en z, el cierre global de N3 ni el problema 9/9 con omega(E) >= 4.
